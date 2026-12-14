@@ -177,7 +177,7 @@
 
     .yt-frame {
       width: 100%;
-      height: 152px;
+      height: 168px;
       border: none;
       border-radius: 12px;
       background: rgba(0, 0, 0, 0.25);
@@ -273,15 +273,15 @@
     <section class="music-player" aria-label="Nhạc nền">
       <div class="music-top">
         <div>
-          <div class="music-title">Kết thúc và chia tay</div>
-          <div class="music-artist">Nguyễn Kiều Oanh</div>
+          <div class="music-title">Những Bản Piano Cover Cảm Xúc Nhất Của An Coong</div>
+          <div class="music-artist">An Coong Piano</div>
         </div>
         <a
           class="btn-link-yt"
-          href="https://www.youtube.com/results?search_query=K%E1%BA%BFt+th%C3%BAc+v%C3%A0+chia+tay+Nguy%E1%BB%85n+Ki%E1%BB%81u+Oanh"
+          href="https://www.youtube.com/watch?v=rHKCWKZA6RI"
           target="_blank"
           rel="noopener noreferrer">
-          Tìm bài trên YouTube
+          Mở trên YouTube
         </a>
       </div>
 
@@ -290,7 +290,7 @@
           type="text"
           id="yt-url-input"
           class="yt-input"
-          placeholder="Dán link YouTube bài hát vào đây rồi bấm Áp dụng..."
+          placeholder="Dán link YouTube khác vào đây nếu muốn đổi..."
         />
         <button type="button" class="btn-apply" id="yt-apply-btn">Áp dụng</button>
       </div>
@@ -298,14 +298,14 @@
       <iframe
         id="yt-player"
         class="yt-frame"
-        src="https://www.youtube.com/embed?listType=search&list=Ket+thuc+va+chia+tay+Nguyen+Kieu+Oanh"
-        title="Kết thúc và chia tay - Nguyễn Kiều Oanh"
+        src="https://www.youtube.com/embed/rHKCWKZA6RI"
+        title="Những Bản Piano Cover Cảm Xúc Nhất Của An Coong"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen>
       </iframe>
 
       <div class="music-note">
-        Bấm "Tìm bài trên YouTube" để mở đúng bài, sau đó dán link vào ô trên và bấm "Áp dụng" để ghim cố định khung phát trên trang.
+        Bấm nút play trên khung YouTube để nghe nhạc. Nếu khung nhúng báo không phát được trên trang ngoài, hãy bấm "Mở trên YouTube".
       </div>
     </section>
 
@@ -337,107 +337,3 @@
 
       <div class="signature">— Tuyết</div>
     </article>
-  </main>
-
-  <script>
-    (function updateBreakupDays() {
-      const breakupDate = new Date(2026, 10, 29);
-      const now = new Date();
-      const startOfBreakup = new Date(breakupDate.getFullYear(), breakupDate.getMonth(), breakupDate.getDate());
-      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      const diffMs = startOfToday - startOfBreakup;
-      const days = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
-
-      const daysEl = document.getElementById("days-count");
-      const inlineEl = document.getElementById("inline-day-text");
-      const detailEl = document.getElementById("date-detail");
-
-      if (daysEl) daysEl.textContent = days;
-      if (inlineEl) inlineEl.textContent = `ngày thứ ${days}`;
-      if (detailEl) {
-        const todayStr = startOfToday.toLocaleDateString("vi-VN");
-        detailEl.textContent = `Mốc chia tay: 29/11/2026 · Hôm nay: ${todayStr}`;
-      }
-    })();
-
-    (function setupYoutubeSwitcher() {
-      const input = document.getElementById("yt-url-input");
-      const btn = document.getElementById("yt-apply-btn");
-      const frame = document.getElementById("yt-player");
-      if (!input || !btn || !frame) return;
-
-      function extractId(url) {
-        const shortMatch = url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
-        if (shortMatch) return shortMatch[1];
-        const watchMatch = url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
-        if (watchMatch) return watchMatch[1];
-        const embedMatch = url.match(/embed\/([A-Za-z0-9_-]{6,})/);
-        if (embedMatch) return embedMatch[1];
-        return null;
-      }
-
-      btn.addEventListener("click", () => {
-        const id = extractId(input.value.trim());
-        if (id) {
-          frame.src = `https://www.youtube.com/embed/${id}`;
-        }
-      });
-    })();
-
-    (function setupEffects() {
-      const canvas = document.getElementById("effect-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener("resize", () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const petals = Array.from({ length: 24 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 4 + Math.random() * 5,
-        speedY: 0.5 + Math.random() * 0.9,
-        speedX: -0.35 + Math.random() * 0.7,
-        angle: Math.random() * Math.PI * 2,
-        spin: -0.02 + Math.random() * 0.04,
-        alpha: 0.35 + Math.random() * 0.45
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of petals) {
-          p.y += p.speedY;
-          p.x += p.speedX + Math.sin(p.angle) * 0.35;
-          p.angle += p.spin;
-
-          if (p.y > height + 20) {
-            p.y = -20;
-            p.x = Math.random() * width;
-          }
-          if (p.x > width + 20) p.x = -20;
-          if (p.x < -20) p.x = width + 20;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.angle);
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = "#f5a9c4";
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.r * 1.2, p.r * 0.65, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        requestAnimationFrame(draw);
-      }
-
-      draw();
-    })();
-  </script>
-</body>
-</html>
