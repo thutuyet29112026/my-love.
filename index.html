@@ -52,7 +52,7 @@
 
     .header-meta {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .badge {
@@ -84,26 +84,27 @@
       margin-top: 4px;
     }
 
-    .flower-stage {
+    /* Cây & lá trái tim vụn vỡ */
+    .tree-stage {
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 12px auto 24px;
-      height: 230px;
+      margin: 8px auto 22px;
+      height: 245px;
     }
 
-    .flower-svg {
-      width: 210px;
-      height: 220px;
+    .tree-svg {
+      width: 240px;
+      height: 240px;
       overflow: visible;
-      filter: drop-shadow(0 10px 24px rgba(242, 156, 184, 0.22));
-      animation: gentleSway 5.5s ease-in-out infinite;
-      transform-origin: 105px 210px;
+      filter: drop-shadow(0 12px 26px rgba(242, 156, 184, 0.2));
+      animation: treeBreathe 6s ease-in-out infinite;
+      transform-origin: 120px 225px;
     }
 
-    @keyframes gentleSway {
-      0%, 100% { transform: rotate(-1.8deg); }
-      50% { transform: rotate(2deg); }
+    @keyframes treeBreathe {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.4deg); }
     }
 
     .music-player {
@@ -237,35 +238,64 @@
       <div class="sub-date" id="date-detail">Mốc chia tay: 29/11/2026</div>
     </header>
 
-    <section class="flower-stage" aria-label="Cây hoa">
-      <svg class="flower-svg" viewBox="0 0 210 220" xmlns="http://www.w3.org/2000/svg">
+    <!-- Cây với chiếc lá hình trái tim vụn vỡ -->
+    <section class="tree-stage" aria-label="Cây với chiếc lá hình trái tim vụn vỡ">
+      <svg class="tree-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8fd19e" />
-            <stop offset="100%" stop-color="#3b6e52" />
+          <linearGradient id="barkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8b635c" />
+            <stop offset="100%" stop-color="#472d2b" />
           </linearGradient>
-          <radialGradient id="petalGrad" cx="50%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#ffd6e5" />
-            <stop offset="65%" stop-color="#f29cb8" />
-            <stop offset="100%" stop-color="#c96488" />
+          <radialGradient id="canopyGrad" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#5d425e" />
+            <stop offset="70%" stop-color="#3b263d" />
+            <stop offset="100%" stop-color="#261729" />
           </radialGradient>
-          <radialGradient id="centerGrad" cx="40%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#fff0a6" />
-            <stop offset="100%" stop-color="#e5a93c" />
-          </radialGradient>
+          <linearGradient id="shardLeft" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffbad0" />
+            <stop offset="100%" stop-color="#d96b92" />
+          </linearGradient>
+          <linearGradient id="shardRight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f28cb0" />
+            <stop offset="100%" stop-color="#b84a72" />
+          </linearGradient>
         </defs>
 
-        <path d="M105 212 Q98 155 105 92" stroke="url(#stemGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
-        <path d="M103 162 Q68 144 56 164 Q76 178 103 162 Z" fill="url(#stemGrad)" opacity="0.92" />
-        <path d="M104 136 Q142 118 154 138 Q132 152 104 136 Z" fill="url(#stemGrad)" opacity="0.92" />
+        <!-- Mặt đất -->
+        <ellipse cx="120" cy="224" rx="84" ry="8" fill="rgba(242, 156, 184, 0.14)" />
 
-        <g transform="translate(105, 82)">
-          <ellipse cx="0" cy="-30" rx="16" ry="26" fill="url(#petalGrad)" />
-          <ellipse cx="28" cy="-9" rx="16" ry="26" transform="rotate(72 28 -9)" fill="url(#petalGrad)" />
-          <ellipse cx="18" cy="25" rx="16" ry="26" transform="rotate(144 18 25)" fill="url(#petalGrad)" />
-          <ellipse cx="-18" cy="25" rx="16" ry="26" transform="rotate(216 -18 25)" fill="url(#petalGrad)" />
-          <ellipse cx="-28" cy="-9" rx="16" ry="26" transform="rotate(288 -28 -9)" fill="url(#petalGrad)" />
-          <circle cx="0" cy="0" r="13" fill="url(#centerGrad)" />
+        <!-- Thân cây và cành -->
+        <path d="M120 224 Q117 172 120 112" stroke="url(#barkGrad)" stroke-width="11" fill="none" stroke-linecap="round" />
+        <path d="M119 165 Q92 142 74 128" stroke="url(#barkGrad)" stroke-width="6" fill="none" stroke-linecap="round" />
+        <path d="M120 154 Q150 132 168 118" stroke="url(#barkGrad)" stroke-width="6" fill="none" stroke-linecap="round" />
+        <path d="M119 132 Q102 106 94 90" stroke="url(#barkGrad)" stroke-width="4.5" fill="none" stroke-linecap="round" />
+
+        <!-- Tán cây -->
+        <circle cx="88" cy="116" r="34" fill="url(#canopyGrad)" />
+        <circle cx="152" cy="112" r="35" fill="url(#canopyGrad)" />
+        <circle cx="120" cy="88" r="42" fill="url(#canopyGrad)" />
+        <circle cx="122" cy="120" r="36" fill="url(#canopyGrad)" />
+
+        <!-- Lá hình trái tim vụn vỡ trên cành (tách đôi theo đường rạn ở giữa) -->
+        <g transform="translate(74, 124) rotate(-18)">
+          <path d="M0 15 L-11 4 A7 7 0 0 1 0 -6 L-2 3 L1 9 Z" fill="url(#shardLeft)" />
+          <path d="M2 15 L11 4 A7 7 0 0 0 1 -6 L-1 3 L2 9 Z" fill="url(#shardRight)" />
+        </g>
+
+        <g transform="translate(166, 114) rotate(22)">
+          <path d="M0 15 L-11 4 A7 7 0 0 1 0 -6 L-2 3 L1 9 Z" fill="url(#shardLeft)" />
+          <path d="M2 15 L11 4 A7 7 0 0 0 1 -6 L-1 3 L2 9 Z" fill="url(#shardRight)" />
+        </g>
+
+        <g transform="translate(120, 74) rotate(-5)">
+          <path d="M0 16 L-12 4 A7.5 7.5 0 0 1 0 -7 L-2 3 L1 10 Z" fill="url(#shardLeft)" />
+          <path d="M2 16 L12 4 A7.5 7.5 0 0 0 1 -7 L-1 3 L2 10 Z" fill="url(#shardRight)" />
+        </g>
+
+        <!-- Mảnh lá trái tim vụn đang rơi xuống -->
+        <g transform="translate(144, 152) rotate(16)">
+          <path d="M0 12 L-9 3 A5.5 5.5 0 0 1 0 -5 L-1.5 2 Z" fill="url(#shardLeft)" />
+          <path d="M2 12 L9 3 A5.5 5.5 0 0 0 1 -5 L-0.5 2 Z" fill="url(#shardRight)" />
         </g>
       </svg>
     </section>
@@ -337,3 +367,37 @@
 
       <div class="signature">— Tuyết</div>
     </article>
+  </main>
+
+  <script>
+    (function updateBreakupDays() {
+      const breakupDate = new Date(2026, 10, 29);
+      const now = new Date();
+      const startOfBreakup = new Date(breakupDate.getFullYear(), breakupDate.getMonth(), breakupDate.getDate());
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const diffMs = startOfToday - startOfBreakup;
+      const days = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+
+      const daysEl = document.getElementById("days-count");
+      const inlineEl = document.getElementById("inline-day-text");
+      const detailEl = document.getElementById("date-detail");
+
+      if (daysEl) daysEl.textContent = days;
+      if (inlineEl) inlineEl.textContent = `ngày thứ ${days}`;
+      if (detailEl) {
+        const todayStr = startOfToday.toLocaleDateString("vi-VN");
+        detailEl.textContent = `Mốc chia tay: 29/11/2026 · Hôm nay: ${todayStr}`;
+      }
+    })();
+
+    (function setupYoutubeSwitcher() {
+      const input = document.getElementById("yt-url-input");
+      const btn = document.getElementById("yt-apply-btn");
+      const frame = document.getElementById("yt-player");
+      if (!input || !btn || !frame) return;
+
+      function extractId(url) {
+        const shortMatch = url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+        if (shortMatch) return shortMatch[1];
+        const watchMatch = url.match(/[?&]v=([A-Za
