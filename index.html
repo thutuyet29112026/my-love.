@@ -6,15 +6,12 @@
   <title>Gửi Bủm — Từ Tuyết</title>
   <style>
     :root {
-      --bg-top: #140f1d;
-      --bg-mid: #24172b;
-      --bg-bot: #120d18;
-      --card-bg: rgba(255, 248, 252, 0.06);
-      --card-border: rgba(255, 220, 235, 0.16);
-      --text-main: #f9eef4;
-      --text-soft: #e2c6d4;
-      --accent: #ff5c77;
-      --accent-soft: rgba(255, 92, 119, 0.2);
+      --card-bg: rgba(16, 14, 18, 0.62);
+      --card-border: rgba(255, 224, 185, 0.22);
+      --text-main: #fdf6ee;
+      --text-soft: #e6cbb0;
+      --accent: #f3b562;
+      --accent-soft: rgba(243, 181, 98, 0.22);
     }
 
     * {
@@ -27,13 +24,19 @@
       min-height: 100vh;
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       color: var(--text-main);
-      background: radial-gradient(circle at 50% 18%, #341e3b 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
+      background-color: #121014;
+      background-image:
+        linear-gradient(to bottom, rgba(12, 11, 16, 0.52), rgba(14, 12, 16, 0.72)),
+        url("bg.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
       overflow-x: hidden;
       position: relative;
       line-height: 1.75;
     }
 
-    #effect-canvas {
+    #leaf-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -45,36 +48,38 @@
     .container {
       position: relative;
       z-index: 2;
-      max-width: 720px;
+      max-width: 700px;
       margin: 0 auto;
-      padding: 36px 20px 80px;
+      padding: 36px 18px 80px;
     }
 
     .header-meta {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
     }
 
     .badge {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(255, 92, 119, 0.4);
-      color: #ff94a6;
+      background: rgba(20, 17, 22, 0.65);
+      border: 1px solid rgba(243, 181, 98, 0.4);
+      color: var(--accent);
       font-size: 0.9rem;
       letter-spacing: 0.4px;
       margin-bottom: 10px;
+      backdrop-filter: blur(8px);
     }
 
     .day-counter {
-      font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+      font-size: clamp(1.38rem, 3.8vw, 1.9rem);
       font-weight: 600;
-      color: var(--text-main);
+      color: #fff8f0;
     }
 
     .day-counter span {
-      color: #ff758f;
+      color: var(--accent);
       font-weight: 700;
     }
 
@@ -84,40 +89,19 @@
       margin-top: 4px;
     }
 
-    /* Cây nhiều nhánh với tán lá trái tim đỏ */
-    .tree-stage {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 6px auto 20px;
-      height: 270px;
-    }
-
-    .tree-svg {
-      width: 270px;
-      height: 265px;
-      overflow: visible;
-      filter: drop-shadow(0 12px 26px rgba(255, 77, 109, 0.22));
-      animation: treeSway 6s ease-in-out infinite;
-      transform-origin: 135px 250px;
-    }
-
-    @keyframes treeSway {
-      0%, 100% { transform: rotate(-1deg); }
-      50% { transform: rotate(1.2deg); }
-    }
-
-    /* Thanh nhạc gọn nhẹ, không chiếm chỗ lời nhắn */
-    .music-bar {
+    /* Khu vực nhạc phát ngay trong trang */
+    .music-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       backdrop-filter: blur(12px);
-      border-radius: 16px;
-      padding: 12px 16px;
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 14px 16px;
       margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
-    .music-row {
+    .music-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -125,94 +109,74 @@
       flex-wrap: wrap;
     }
 
-    .music-meta {
-      min-width: 0;
-      flex: 1 1 190px;
-    }
-
     .music-title {
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .music-artist {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-soft);
     }
 
-    .music-actions {
+    .music-btns {
       display: flex;
-      align-items: center;
       gap: 8px;
+      align-items: center;
     }
 
     .btn-pill {
-      display: inline-block;
-      text-decoration: none;
       border: none;
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.82rem;
+      padding: 7px 14px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-primary-red {
-      background: #ff4d6d;
-      color: #fff;
+    .btn-play-local {
+      background: var(--accent);
+      color: #1b130c;
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
+    .btn-toggle-yt {
+      background: rgba(255, 255, 255, 0.12);
       color: var(--text-main);
     }
 
-    .player-drawer {
-      margin-top: 10px;
+    .yt-wrap {
+      margin-top: 12px;
       display: none;
-      flex-direction: column;
-      gap: 8px;
     }
 
-    .player-drawer.open {
-      display: flex;
+    .yt-wrap.open {
+      display: block;
     }
 
-    .yt-mini-frame {
+    .yt-frame {
       width: 100%;
-      height: 84px;
+      height: 185px;
       border: none;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
+      background: #000;
     }
 
-    .yt-box {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+    .music-hint {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 8px;
     }
 
-    .yt-input {
-      flex: 1 1 180px;
-      padding: 7px 11px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 220, 235, 0.22);
-      background: rgba(15, 10, 22, 0.7);
-      color: var(--text-main);
-      font-size: 0.84rem;
-    }
-
+    /* Khung lời nhắn */
     .letter-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      padding: 26px 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     }
 
     .letter-meta {
@@ -221,10 +185,10 @@
       flex-wrap: wrap;
       gap: 8px;
       font-size: 0.92rem;
-      color: #ff8fa3;
-      border-bottom: 1px solid rgba(255, 220, 235, 0.12);
+      color: var(--accent);
+      border-bottom: 1px solid rgba(255, 224, 185, 0.16);
       padding-bottom: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .letter-body p {
@@ -238,7 +202,7 @@
     }
 
     .signature {
-      margin-top: 26px;
+      margin-top: 24px;
       text-align: right;
       font-style: italic;
       color: var(--text-soft);
@@ -246,115 +210,43 @@
   </style>
 </head>
 <body>
-  <canvas id="effect-canvas"></canvas>
+  <canvas id="leaf-canvas"></canvas>
 
   <main class="container">
     <header class="header-meta">
       <div class="badge">Gửi Bủm · Từ Tuyết</div>
-      <div class="day-counter">Ngày thứ <span id="days-count">14</span> kể từ ngày chia tay</div>
+      <div class="day-counter">Ngày thứ <span id="days-count">15</span> kể từ ngày chia tay</div>
       <div class="sub-date" id="date-detail">Mốc chia tay: 29/11/2026</div>
     </header>
 
-    <!-- Cây nhiều nhánh với lá hình trái tim màu đỏ -->
-    <section class="tree-stage" aria-label="Cây với chiếc lá hình trái tim đỏ">
-      <svg class="tree-svg" viewBox="0 0 270 265" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="trunkGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#a690a8" />
-            <stop offset="100%" stop-color="#5d4d61" />
-          </linearGradient>
-          <linearGradient id="redHeart1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ff6b81" />
-            <stop offset="100%" stop-color="#c9184a" />
-          </linearGradient>
-          <linearGradient id="redHeart2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ff4d6d" />
-            <stop offset="100%" stop-color="#a4133c" />
-          </linearGradient>
-          <linearGradient id="redHeart3" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ff8fa3" />
-            <stop offset="100%" stop-color="#d90429" />
-          </linearGradient>
-          <g id="heart-leaf">
-            <path d="M0 10 C-11 2, -13 -8, -5 -11 C-1 -12, 0 -8, 0 -7 C0 -8, 1 -12, 5 -11 C13 -8, 11 2, 0 10 Z" />
-          </g>
-        </defs>
-
-        <!-- Thân và các cành cây -->
-        <path d="M135 252 Q132 195 135 125" stroke="url(#trunkGrad)" stroke-width="11" fill="none" stroke-linecap="round" />
-        <path d="M134 192 Q102 166 76 148" stroke="url(#trunkGrad)" stroke-width="6.5" fill="none" stroke-linecap="round" />
-        <path d="M135 178 Q170 152 196 134" stroke="url(#trunkGrad)" stroke-width="6.5" fill="none" stroke-linecap="round" />
-        <path d="M134 154 Q112 122 98 96" stroke="url(#trunkGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
-        <path d="M135 148 Q158 118 174 92" stroke="url(#trunkGrad)" stroke-width="5" fill="none" stroke-linecap="round" />
-        <path d="M135 136 Q135 102 135 76" stroke="url(#trunkGrad)" stroke-width="4.5" fill="none" stroke-linecap="round" />
-
-        <!-- Tán lá trái tim đỏ phủ quanh các nhánh -->
-        <use href="#heart-leaf" x="135" y="64" fill="url(#redHeart1)" transform="rotate(-6 135 64) scale(1.15)" />
-        <use href="#heart-leaf" x="112" y="76" fill="url(#redHeart2)" transform="rotate(-24 112 76)" />
-        <use href="#heart-leaf" x="158" y="74" fill="url(#redHeart3)" transform="rotate(20 158 74)" />
-        <use href="#heart-leaf" x="92" y="92" fill="url(#redHeart1)" transform="rotate(-35 92 92) scale(1.05)" />
-        <use href="#heart-leaf" x="135" y="92" fill="url(#redHeart2)" transform="rotate(8 135 92)" />
-        <use href="#heart-leaf" x="178" y="88" fill="url(#redHeart1)" transform="rotate(32 178 88) scale(1.05)" />
-
-        <use href="#heart-leaf" x="72" y="116" fill="url(#redHeart3)" transform="rotate(-42 72 116) scale(1.1)" />
-        <use href="#heart-leaf" x="104" y="114" fill="url(#redHeart1)" transform="rotate(-14 104 114)" />
-        <use href="#heart-leaf" x="164" y="112" fill="url(#redHeart2)" transform="rotate(16 164 112) scale(1.08)" />
-        <use href="#heart-leaf" x="198" y="114" fill="url(#redHeart3)" transform="rotate(38 198 114)" />
-
-        <use href="#heart-leaf" x="58" y="144" fill="url(#redHeart2)" transform="rotate(-48 58 144)" />
-        <use href="#heart-leaf" x="86" y="142" fill="url(#redHeart1)" transform="rotate(-20 86 142) scale(1.1)" />
-        <use href="#heart-leaf" x="120" y="138" fill="url(#redHeart3)" transform="rotate(-8 120 138)" />
-        <use href="#heart-leaf" x="152" y="138" fill="url(#redHeart1)" transform="rotate(12 152 138) scale(1.05)" />
-        <use href="#heart-leaf" x="184" y="136" fill="url(#redHeart2)" transform="rotate(28 184 136) scale(1.12)" />
-        <use href="#heart-leaf" x="210" y="142" fill="url(#redHeart3)" transform="rotate(45 210 142)" />
-
-        <use href="#heart-leaf" x="78" y="168" fill="url(#redHeart2)" transform="rotate(-28 78 168)" />
-        <use href="#heart-leaf" x="108" y="164" fill="url(#redHeart3)" transform="rotate(6 108 164)" />
-        <use href="#heart-leaf" x="166" y="164" fill="url(#redHeart1)" transform="rotate(-12 166 164)" />
-        <use href="#heart-leaf" x="192" y="166" fill="url(#redHeart2)" transform="rotate(24 192 166)" />
-
-        <!-- Vài chiếc lá trái tim đỏ đang rời cành rơi xuống -->
-        <use href="#heart-leaf" x="64" y="192" fill="url(#redHeart1)" transform="rotate(-32 64 192) scale(0.85)" />
-        <use href="#heart-leaf" x="188" y="196" fill="url(#redHeart2)" transform="rotate(28 188 196) scale(0.85)" />
-      </svg>
-    </section>
-
-    <!-- Trình phát gọn, có thể ẩn/hiện để không che nội dung -->
-    <section class="music-bar" aria-label="Nhạc nền">
-      <div class="music-row">
-        <div class="music-meta">
+    <section class="music-card" aria-label="Nhạc nền">
+      <div class="music-top">
+        <div>
           <div class="music-title">Piano Cover — An Coong Piano</div>
-          <div class="music-artist">Bấm "Mở trình phát" để nghe gọn ngay trên trang</div>
+          <div class="music-artist" id="music-status">Phát nhạc trực tiếp ngay trong trang</div>
         </div>
-        <div class="music-actions">
-          <button type="button" class="btn-pill btn-primary-red" id="toggle-drawer-btn">Mở trình phát</button>
-          <a
-            class="btn-pill btn-ghost"
-            href="https://www.youtube.com/watch?v=rHKCWKZA6RI"
-            target="_blank"
-            rel="noopener noreferrer">
-            YouTube
-          </a>
+        <div class="music-btns">
+          <button type="button" class="btn-pill btn-play-local" id="btn-audio">Phát nhạc</button>
+          <button type="button" class="btn-pill btn-toggle-yt" id="btn-yt-toggle">Khung YouTube</button>
         </div>
       </div>
 
-      <div class="player-drawer" id="player-drawer">
+      <!-- Nếu tải file MP3 lên repo với tên nhac-nen.mp3, nút Phát nhạc sẽ phát ngay trong trang -->
+      <audio id="local-audio" loop preload="metadata">
+        <source src="nhac-nen.mp3" type="audio/mpeg" />
+      </audio>
+
+      <!-- Khung YouTube phát nội tuyến (playsinline=1), bấm đúng nút play giữa khung -->
+      <div class="yt-wrap open" id="yt-wrap">
         <iframe
-          id="yt-player"
-          class="yt-mini-frame"
-          src="https://www.youtube.com/embed/rHKCWKZA6RI"
+          class="yt-frame"
+          src="https://www.youtube.com/embed/rHKCWKZA6RI?playsinline=1&rel=0"
           title="Piano Cover - An Coong Piano"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
-        <div class="yt-box">
-          <input
-            type="text"
-            id="yt-url-input"
-            class="yt-input"
-            placeholder="Dán link YouTube khác nếu muốn đổi..."
-          />
-          <button type="button" class="btn-pill btn-ghost" id="yt-apply-btn">Áp dụng</button>
+        <div class="music-hint">
+          Mẹo: Chạm đúng biểu tượng nút Play ở chính giữa khung video (tránh chạm vào dòng tiêu đề phía trên để không mở sang ứng dụng YouTube).
         </div>
       </div>
     </section>
@@ -368,7 +260,7 @@
       <div class="letter-body">
         <p>Có những người mình đã từng nghĩ sẽ đi cùng mình thật lâu, vậy mà cuối cùng vẫn phải dừng lại.</p>
 
-        <p>Hôm nay là <strong id="inline-day-text">ngày thứ 14</strong> kể từ khi chúng ta chia tay. Em rất nhớ anh, vẫn có những lúc rất muốn nhắn một tin hỏi anh hôm nay anh thế nào, công việc có ổn không, sức khoẻ có tốt không, có ăn uống đầy đủ và biết chăm sóc bản thân mình không.</p>
+        <p>Hôm nay là <strong id="inline-day-text">ngày thứ 15</strong> kể từ khi chúng ta chia tay. Em rất nhớ anh, vẫn có những lúc rất muốn nhắn một tin hỏi anh hôm nay anh thế nào, công việc có ổn không, sức khoẻ có tốt không, có ăn uống đầy đủ và biết chăm sóc bản thân mình không.</p>
 
         <p>Nhưng rồi em lại thôi. Vì em biết mình không còn ở vị trí có thể hỏi han anh như trước nữa.</p>
 
@@ -390,6 +282,7 @@
   </main>
 
   <script>
+    // 1. Đếm ngày chia tay từ 29/11/2026 tăng dần theo từng ngày
     (function updateBreakupDays() {
       const breakupDate = new Date(2026, 10, 29);
       const now = new Date();
@@ -411,43 +304,46 @@
       }
     })();
 
-    (function setupPlayerDrawer() {
-      const toggleBtn = document.getElementById("toggle-drawer-btn");
-      const drawer = document.getElementById("player-drawer");
-      const input = document.getElementById("yt-url-input");
-      const applyBtn = document.getElementById("yt-apply-btn");
-      const frame = document.getElementById("yt-player");
+    // 2. Điều khiển nhạc MP3 nội bộ & ẩn/hiện khung YouTube
+    (function setupMusicControls() {
+      const audio = document.getElementById("local-audio");
+      const btnAudio = document.getElementById("btn-audio");
+      const statusEl = document.getElementById("music-status");
+      const btnYt = document.getElementById("btn-yt-toggle");
+      const ytWrap = document.getElementById("yt-wrap");
 
-      if (toggleBtn && drawer) {
-        toggleBtn.addEventListener("click", () => {
-          const isOpen = drawer.classList.toggle("open");
-          toggleBtn.textContent = isOpen ? "Thu gọn" : "Mở trình phát";
+      if (btnYt && ytWrap) {
+        btnYt.addEventListener("click", () => {
+          const isOpen = ytWrap.classList.toggle("open");
+          btnYt.textContent = isOpen ? "Ẩn YouTube" : "Khung YouTube";
         });
       }
 
-      function extractId(url) {
-        const shortMatch = url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
-        if (shortMatch) return shortMatch[1];
-        const watchMatch = url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
-        if (watchMatch) return watchMatch[1];
-        const embedMatch = url.match(/embed\/([A-Za-z0-9_-]{6,})/);
-        if (embedMatch) return embedMatch[1];
-        return null;
-      }
-
-      if (applyBtn && input && frame) {
-        applyBtn.addEventListener("click", () => {
-          const id = extractId(input.value.trim());
-          if (id) {
-            frame.src = `https://www.youtube.com/embed/${id}`;
+      if (audio && btnAudio) {
+        btnAudio.addEventListener("click", async () => {
+          if (audio.paused) {
+            try {
+              await audio.play();
+              btnAudio.textContent = "Tạm dừng";
+              if (statusEl) statusEl.textContent = "Đang phát nhạc nền trong trang...";
+            } catch (err) {
+              if (statusEl) {
+                statusEl.textContent = "Chưa có file nhac-nen.mp3 — hãy bấm nút Play ở khung YouTube bên dưới.";
+              }
+              if (ytWrap) ytWrap.classList.add("open");
+            }
+          } else {
+            audio.pause();
+            btnAudio.textContent = "Phát nhạc";
+            if (statusEl) statusEl.textContent = "Đã tạm dừng nhạc.";
           }
         });
       }
     })();
 
-    // Hiệu ứng lá trái tim đỏ & mảnh vỡ rơi nhẹ nhàng
-    (function setupRedHeartLeavesFall() {
-      const canvas = document.getElementById("effect-canvas");
+    // 3. Hiệu ứng từng chiếc lá thu rơi chậm rãi
+    (function setupFallingLeaves() {
+      const canvas = document.getElementById("leaf-canvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
 
@@ -459,49 +355,59 @@
         height = canvas.height = window.innerHeight;
       });
 
-      function drawHeart(ctx, size) {
+      function drawAutumnLeaf(ctx, size) {
         ctx.beginPath();
-        ctx.moveTo(0, size * 0.85);
-        ctx.bezierCurveTo(-size * 1.05, size * 0.15, -size * 1.15, -size * 0.75, -size * 0.45, -size * 0.95);
-        ctx.bezierCurveTo(-size * 0.12, -size * 1.02, 0, -size * 0.65, 0, -size * 0.52);
-        ctx.bezierCurveTo(0, -size * 0.65, size * 0.12, -size * 1.02, size * 0.45, -size * 0.95);
-        ctx.bezierCurveTo(size * 1.15, -size * 0.75, size * 1.05, size * 0.15, 0, size * 0.85);
+        ctx.moveTo(0, -size);
+        ctx.bezierCurveTo(size * 0.75, -size * 0.45, size * 0.75, size * 0.45, 0, size);
+        ctx.bezierCurveTo(-size * 0.75, size * 0.45, -size * 0.75, -size * 0.45, 0, -size);
         ctx.closePath();
         ctx.fill();
+
+        // Gân lá mảnh
+        ctx.strokeStyle = "rgba(80, 45, 18, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.8);
+        ctx.lineTo(0, size * 1.25);
+        ctx.stroke();
       }
 
-      const items = Array.from({ length: 22 }, (_, i) => ({
+      const leafColors = ["#d99b52", "#c47d3b", "#e3b26b", "#a8642c"];
+      const leaves = Array.from({ length: 18 }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        size: 6 + Math.random() * 5,
-        color: i % 3 === 0 ? "#ff4d6d" : (i % 3 === 1 ? "#ff758f" : "#c9184a"),
-        speedY: 0.5 + Math.random() * 0.8,
-        speedX: -0.3 + Math.random() * 0.6,
+        size: 8 + Math.random() * 6,
+        color: leafColors[i % leafColors.length],
+        speedY: 0.6 + Math.random() * 0.85,
+        swayAmp: 0.6 + Math.random() * 0.9,
+        swayFreq: 0.012 + Math.random() * 0.015,
+        phase: Math.random() * Math.PI * 2,
         angle: Math.random() * Math.PI * 2,
-        spin: -0.02 + Math.random() * 0.04,
-        alpha: 0.38 + Math.random() * 0.38
+        spin: -0.018 + Math.random() * 0.036,
+        alpha: 0.55 + Math.random() * 0.35
       }));
 
       function draw() {
         ctx.clearRect(0, 0, width, height);
-        for (const item of items) {
-          item.y += item.speedY;
-          item.x += item.speedX + Math.sin(item.angle) * 0.35;
-          item.angle += item.spin;
+        for (const leaf of leaves) {
+          leaf.phase += leaf.swayFreq;
+          leaf.y += leaf.speedY;
+          leaf.x += Math.sin(leaf.phase) * leaf.swayAmp;
+          leaf.angle += leaf.spin;
 
-          if (item.y > height + 24) {
-            item.y = -24;
-            item.x = Math.random() * width;
+          if (leaf.y > height + 28) {
+            leaf.y = -28;
+            leaf.x = Math.random() * width;
           }
-          if (item.x > width + 24) item.x = -24;
-          if (item.x < -24) item.x = width + 24;
+          if (leaf.x > width + 28) leaf.x = -28;
+          if (leaf.x < -28) leaf.x = width + 28;
 
           ctx.save();
-          ctx.translate(item.x, item.y);
-          ctx.rotate(item.angle);
-          ctx.globalAlpha = item.alpha;
-          ctx.fillStyle = item.color;
-          drawHeart(ctx, item.size);
+          ctx.translate(leaf.x, leaf.y);
+          ctx.rotate(leaf.angle);
+          ctx.globalAlpha = leaf.alpha;
+          ctx.fillStyle = leaf.color;
+          drawAutumnLeaf(ctx, leaf.size);
           ctx.restore();
         }
         requestAnimationFrame(draw);
