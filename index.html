@@ -400,4 +400,94 @@
       function extractId(url) {
         const shortMatch = url.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
         if (shortMatch) return shortMatch[1];
-        const watchMatch = url.match(/[?&]v=([A-Za
+        const watchMatch = url.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+        if (watchMatch) return watchMatch[1];
+        const embedMatch = url.match(/embed\/([A-Za-z0-9_-]{6,})/);
+        if (embedMatch) return embedMatch[1];
+        return null;
+      }
+
+      btn.addEventListener("click", () => {
+        const id = extractId(input.value.trim());
+        if (id) {
+          frame.src = `https://www.youtube.com/embed/${id}`;
+        }
+      });
+    })();
+
+    // Hiệu ứng những chiếc lá hình trái tim vụn vỡ rơi xuống khắp màn hình
+    (function setupBrokenHeartLeaves() {
+      const canvas = document.getElementById("effect-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function drawBrokenHeartShard(ctx, size, splitSide) {
+        ctx.beginPath();
+        if (splitSide === "left") {
+          ctx.moveTo(0, size * 0.9);
+          ctx.lineTo(-size * 0.72, size * 0.22);
+          ctx.bezierCurveTo(-size * 0.95, -size * 0.35, -size * 0.25, -size * 0.75, 0, -size * 0.35);
+          ctx.lineTo(-size * 0.12, size * 0.15);
+          ctx.lineTo(size * 0.08, size * 0.52);
+        } else {
+          ctx.moveTo(size * 0.14, size * 0.9);
+          ctx.lineTo(size * 0.72, size * 0.22);
+          ctx.bezierCurveTo(size * 0.95, -size * 0.35, size * 0.25, -size * 0.75, 0, -size * 0.35);
+          ctx.lineTo(-size * 0.08, size * 0.15);
+          ctx.lineTo(size * 0.12, size * 0.52);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const pieces = Array.from({ length: 24 }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 7 + Math.random() * 6,
+        side: idx % 2 === 0 ? "left" : "right",
+        color: idx % 2 === 0 ? "#f7a8c4" : "#d96b92",
+        speedY: 0.55 + Math.random() * 0.85,
+        speedX: -0.35 + Math.random() * 0.7,
+        angle: Math.random() * Math.PI * 2,
+        spin: -0.025 + Math.random() * 0.05,
+        alpha: 0.42 + Math.random() * 0.42
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of pieces) {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.4;
+          p.angle += p.spin;
+
+          if (p.y > height + 24) {
+            p.y = -24;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 24) p.x = -24;
+          if (p.x < -24) p.x = width + 24;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          drawBrokenHeartShard(ctx, p.size, p.side);
+          ctx.restore();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+  </script>
+</body>
+</html>
