@@ -213,7 +213,7 @@
   <main class="container">
     <header class="header-meta">
       <div class="badge">Gửi Bủm · Từ Tuyết</div>
-      <div class="day-counter">Ngày thứ <span id="days-count">18</span> kể từ ngày chia tay</div>
+      <div class="day-counter">Ngày thứ <span id="days-count">19</span> kể từ ngày chia tay</div>
       <div class="sub-date" id="date-detail">Mốc chia tay: 29/11/2026</div>
     </header>
 
@@ -254,31 +254,13 @@
       </div>
 
       <div class="letter-body">
-        <p>Gửi anh,</p>
+        <p>Em vẫn nhớ anh, nhưng em không còn muốn níu kéo hay nuôi thêm hy vọng anh sẽ quay trở lại nữa. Gần 4 năm bên nhau là một quãng ký ức đẹp mà em sẽ luôn trân trọng, dù sau cùng chúng ta không thể đi cùng nhau đến cuối đường.</p>
 
-        <p>Vậy là đã <strong id="inline-day-text">18 ngày</strong> kể từ ngày chúng ta chia tay. 18 ngày không còn những tin nhắn hỏi han, không còn những cuộc gọi quen thuộc, cũng chẳng còn được biết mỗi ngày anh đang sống thế nào. Vậy mà em vẫn nhớ anh rất nhiều.</p>
+        <p>Em sẽ học cách chấp nhận, thôi buồn vì những chuyện đã qua và dần bước tiếp với cuộc sống của riêng mình.</p>
 
-        <p>Ngày em quyết định huỷ kết bạn Zalo với anh, em biết điều đó có thể đã khiến anh tổn thương. Có lẽ anh cũng buồn và thất vọng về em nhiều lắm, đến mức bật chế độ không nhận tin nhắn từ người lạ. Em không biết anh đã nghĩ gì lúc ấy, nhưng em chưa bao giờ muốn việc rời xa nhau lại trở nên nặng nề đến vậy.</p>
+        <p>Cảm ơn anh vì gần 4 năm đã từng đồng hành cùng em. Chúc anh luôn bình an, mạnh khoẻ và thật hạnh phúc trên chặng đường phía trước.</p>
 
-        <p>Facebook của anh cũng đã đổi ảnh đại diện, ảnh bìa. Gần 4 năm bên nhau, mình chưa từng công khai chuyện tình cảm trên mạng xã hội, nên có lẽ chẳng có gì để phải xoá đi hay dọn dẹp trên trang cá nhân. Nhưng anh à, có phải điều chúng ta đang cố gắng dọn dẹp lúc này chính là gần 4 năm ký ức đã từng có nhau không?</p>
-
-        <p>Em không nghĩ anh sẽ mở đường link này để đọc những dòng em viết, có thể anh cũng chẳng bao giờ thấy nó. Nhưng em vẫn muốn viết, vì em nhớ anh, và có những điều em chẳng biết phải chia sẻ cùng ai.</p>
-
-        <p>Em vẫn tự hỏi, tại sao hai người từng yêu thương nhau gần 4 năm, từng quen với sự hiện diện của nhau mỗi ngày, vậy mà sau chia tay lại trở thành hai người xa lạ đến thế? Từ người có thể quan tâm từng chuyện nhỏ nhặt, giờ đây em thậm chí chẳng biết mình còn có thể hỏi anh một câu: “Hôm nay anh thế nào?” hay không.</p>
-
-        <p>Khoảng thời gian này với em thật sự không dễ dàng. Công việc không thuận lợi, chuyện giữa em và sếp cũng không được tốt. Có những ngày mệt mỏi, áp lực, em chỉ muốn được than thở một chút. Em biết anh cũng đang căng thẳng với công việc của mình. Em vẫn nhớ những điều đó, vẫn mong anh vượt qua mọi chuyện và biết tự chăm sóc bản thân.</p>
-
-        <p>Đôi khi em tự hỏi, giữa những bộn bề cuộc sống, có lúc nào anh chợt nhớ đến em không? Có khi nào một bài hát, một thói quen hay điều gì quen thuộc khiến anh nhớ về gần 4 năm chúng ta từng bên nhau?</p>
-
-        <p>Em không biết câu trả lời, và có lẽ em cũng sẽ chẳng bao giờ biết.</p>
-
-        <p>Em chỉ biết rằng dù đã <span id="inline-day-span">18 ngày</span> trôi qua, em vẫn nhớ anh. Nhớ một người từng rất thân thuộc, giờ lại trở thành người em chỉ có thể âm thầm nhớ đến.</p>
-
-        <p>Em viết những dòng này không phải để mong anh quay lại, cũng không muốn làm phiền cuộc sống hiện tại của anh. Chỉ là em vẫn còn thương, vẫn còn nhớ, và em cần một nơi để gửi gắm những cảm xúc chưa thể gọi tên.</p>
-
-        <p>Mong anh luôn mạnh khoẻ, công việc thuận lợi và đừng quên chăm sóc bản thân mình.</p>
-
-        <p>Em vẫn nhớ anh.</p>
+        <p>Tạm biệt anh!</p>
       </div>
 
       <div class="signature">— Tuyết</div>
@@ -296,13 +278,9 @@
       const days = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
 
       const daysEl = document.getElementById("days-count");
-      const inlineEl = document.getElementById("inline-day-text");
-      const inlineSpanEl = document.getElementById("inline-day-span");
       const detailEl = document.getElementById("date-detail");
 
       if (daysEl) daysEl.textContent = days;
-      if (inlineEl) inlineEl.textContent = `${days} ngày`;
-      if (inlineSpanEl) inlineSpanEl.textContent = `${days} ngày`;
       if (detailEl) {
         const todayStr = startOfToday.toLocaleDateString("vi-VN");
         detailEl.textContent = `Mốc chia tay: 29/11/2026 · Hôm nay: ${todayStr}`;
