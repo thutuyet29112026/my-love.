@@ -3,398 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gửi Anh — Từ Tuyết</title>
+  <title>Dừng lại</title>
   <style>
     :root {
-      --card-bg: rgba(16, 14, 18, 0.62);
-      --card-border: rgba(255, 224, 185, 0.22);
-      --text-main: #fdf6ee;
-      --text-soft: #e6cbb0;
-      --accent: #f3b562;
-      --accent-soft: rgba(243, 181, 98, 0.22);
+      --bg1: #16181d;
+      --bg2: #0d0e12;
+      --card: #1f222a;
+      --text: #eceef2;
+      --muted: #9aa0ae;
+      --accent: #6c7a96;
+      --border: rgba(255, 255, 255, 0.08);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      color: var(--text-main);
-      background-color: #121014;
-      background-image:
-        linear-gradient(to bottom, rgba(12, 11, 16, 0.52), rgba(14, 12, 16, 0.72)),
-        url("bg.jpg");
-      background-size: cover;
-      background-position: center center;
-      background-attachment: fixed;
-      overflow-x: hidden;
-      position: relative;
-      line-height: 1.75;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      color: var(--text);
     }
-
-    #leaf-canvas {
-      position: fixed;
-      inset: 0;
+    .card {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 36px 18px 80px;
-    }
-
-    .header-meta {
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
       text-align: center;
-      margin-bottom: 22px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-
     .badge {
       display: inline-block;
-      padding: 6px 15px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(20, 17, 22, 0.65);
-      border: 1px solid rgba(243, 181, 98, 0.4);
-      color: var(--accent);
-      font-size: 0.9rem;
-      letter-spacing: 0.4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
       margin-bottom: 10px;
-      backdrop-filter: blur(8px);
     }
-
-    .day-counter {
-      font-size: clamp(1.38rem, 3.8vw, 1.9rem);
-      font-weight: 600;
-      color: #fff8f0;
-    }
-
-    .day-counter span {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .sub-date {
-      font-size: 0.9rem;
-      color: var(--text-soft);
-      margin-top: 4px;
-    }
-
-    .music-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 18px;
-      padding: 14px 16px;
+    p {
+      line-height: 1.65;
+      font-size: 15px;
+      color: var(--muted);
       margin-bottom: 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
-
-    .music-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+    .counter {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--muted);
     }
-
-    .music-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text-main);
-    }
-
-    .music-artist {
-      font-size: 0.82rem;
-      color: var(--text-soft);
-    }
-
-    .music-btns {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn-pill {
-      border: none;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-play-local {
-      background: var(--accent);
-      color: #1b130c;
-    }
-
-    .btn-toggle-yt {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text-main);
-    }
-
-    .yt-wrap {
-      margin-top: 12px;
-      display: none;
-    }
-
-    .yt-wrap.open {
+    .counter strong {
       display: block;
+      font-size: 28px;
+      color: var(--text);
+      margin-top: 4px;
+      font-weight: 600;
     }
-
-    .yt-frame {
-      width: 100%;
-      height: 185px;
-      border: none;
-      border-radius: 12px;
+    .music-box {
+      margin-bottom: 20px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
       background: #000;
     }
-
-    .music-hint {
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      margin-top: 8px;
+    .music-label {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      text-align: left;
     }
-
-    .letter-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 22px;
-      padding: 26px 22px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    iframe {
+      display: block;
+      width: 100%;
+      height: 180px;
+      border: 0;
     }
-
-    .letter-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.92rem;
-      color: var(--accent);
-      border-bottom: 1px solid rgba(255, 224, 185, 0.16);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+    button {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
-
-    .letter-body p {
-      margin-bottom: 16px;
-      font-size: 1.02rem;
-      color: var(--text-main);
-    }
-
-    .letter-body p:last-child {
-      margin-bottom: 0;
-    }
-
-    .signature {
-      margin-top: 24px;
-      text-align: right;
-      font-style: italic;
-      color: var(--text-soft);
+    button:hover { background: rgba(255, 255, 255, 0.12); }
+    button:active { transform: scale(0.97); }
+    .note {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #b8c0d4;
+      min-height: 22px;
     }
   </style>
 </head>
 <body>
-  <canvas id="leaf-canvas"></canvas>
+  <main class="card">
+    <div class="badge">The End</div>
+    <h1>Mình dừng lại ở đây nhé</h1>
+    <p>
+      Cảm ơn vì quãng thời gian đã từng đi cùng nhau. Từ hôm nay, mỗi người bước tiếp con đường riêng.
+    </p>
 
-  <main class="container">
-    <header class="header-meta">
-      <div class="badge">Gửi Bủm · Từ Tuyết</div>
-      <div class="day-counter">Ngày thứ <span id="days-count">19</span> kể từ ngày chia tay</div>
-      <div class="sub-date" id="date-detail">Mốc chia tay: 29/11/2026</div>
-    </header>
+    <div class="counter">
+      Quãng thời gian đã bên nhau
+      <strong id="days">0 ngày</strong>
+    </div>
 
-    <section class="music-card" aria-label="Nhạc nền">
-      <div class="music-top">
-        <div>
-          <div class="music-title">Piano Cover — An Coong Piano</div>
-          <div class="music-artist" id="music-status">Phát nhạc trực tiếp ngay trong trang</div>
-        </div>
-        <div class="music-btns">
-          <button type="button" class="btn-pill btn-play-local" id="btn-audio">Phát nhạc</button>
-          <button type="button" class="btn-pill btn-toggle-yt" id="btn-yt-toggle">Khung YouTube</button>
-        </div>
-      </div>
+    <div class="music-box">
+      <div class="music-label">♪ Tội Cho Em — Hà Nhi</div>
+      <iframe
+        src="https://youtube.com"
+        title="Tội Cho Em - Hà Nhi"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
 
-      <audio id="local-audio" loop preload="metadata">
-        <source src="nhac-nen.mp3" type="audio/mpeg" />
-      </audio>
-
-      <div class="yt-wrap open" id="yt-wrap">
-        <iframe
-          class="yt-frame"
-          src="https://www.youtube.com/embed/rHKCWKZA6RI?playsinline=1&rel=0"
-          title="Piano Cover - An Coong Piano"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-        <div class="music-hint">
-          Mẹo: Chạm đúng biểu tượng nút Play ở chính giữa khung video (tránh chạm vào dòng tiêu đề phía trên để không mở sang ứng dụng YouTube).
-        </div>
-      </div>
-    </section>
-
-    <article class="letter-card">
-      <div class="letter-meta">
-        <span>Người nhận: <strong>Bủm</strong></span>
-        <span>Người gửi: <strong>Tuyết</strong></span>
-      </div>
-
-      <div class="letter-body">
-        <p>Em vẫn nhớ anh, nhưng em không còn muốn níu kéo hay nuôi thêm hy vọng anh sẽ quay trở lại nữa. Gần 4 năm bên nhau là một quãng ký ức đẹp mà em sẽ luôn trân trọng, dù sau cùng chúng ta không thể đi cùng nhau đến cuối đường.</p>
-
-        <p>Em sẽ học cách chấp nhận, thôi buồn vì những chuyện đã qua và dần bước tiếp với cuộc sống của riêng mình.</p>
-
-        <p>Cảm ơn anh vì gần 4 năm đã từng đồng hành cùng em. Chúc anh luôn bình an, mạnh khoẻ và thật hạnh phúc trên chặng đường phía trước.</p>
-
-        <p>Tạm biệt anh!</p>
-      </div>
-
-      <div class="signature">— Tuyết</div>
-    </article>
+    <button id="btn">Lời nhắn cuối</button>
+    <div class="note" id="note"></div>
   </main>
 
   <script>
-    (function updateBreakupDays() {
-      const breakupDate = new Date(2026, 10, 29);
-      const now = new Date();
-      const startOfBreakup = new Date(breakupDate.getFullYear(), breakupDate.getMonth(), breakupDate.getDate());
-      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const START_DATE = "2025-02-14"; // Đổi thành ngày bắt đầu của hai bạn
+    const END_DATE = "";             // Điền "YYYY-MM-DD" nếu muốn chốt cố định ngày chia tay, để trống sẽ tính tới hôm nay
 
-      const diffMs = startOfToday - startOfBreakup;
-      const days = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+    const notes = [
+      "Không trách móc, chỉ là hết duyên.",
+      "Chúc bạn bình an và hạnh phúc với lựa chọn của mình.",
+      "Tạm biệt."
+    ];
 
-      const daysEl = document.getElementById("days-count");
-      const detailEl = document.getElementById("date-detail");
+    const start = new Date(START_DATE + "T00:00:00");
+    const end = END_DATE ? new Date(END_DATE + "T00:00:00") : new Date();
+    const diffDays = Math.max(0, Math.floor((end.getTime() - start.getTime()) / 86400000));
+    document.getElementById("days").textContent = `${diffDays} ngày`;
 
-      if (daysEl) daysEl.textContent = days;
-      if (detailEl) {
-        const todayStr = startOfToday.toLocaleDateString("vi-VN");
-        detailEl.textContent = `Mốc chia tay: 29/11/2026 · Hôm nay: ${todayStr}`;
-      }
-    })();
-
-    (function setupMusicControls() {
-      const audio = document.getElementById("local-audio");
-      const btnAudio = document.getElementById("btn-audio");
-      const statusEl = document.getElementById("music-status");
-      const btnYt = document.getElementById("btn-yt-toggle");
-      const ytWrap = document.getElementById("yt-wrap");
-
-      if (btnYt && ytWrap) {
-        btnYt.addEventListener("click", () => {
-          const isOpen = ytWrap.classList.toggle("open");
-          btnYt.textContent = isOpen ? "Ẩn YouTube" : "Khung YouTube";
-        });
-      }
-
-      if (audio && btnAudio) {
-        btnAudio.addEventListener("click", async () => {
-          if (audio.paused) {
-            try {
-              await audio.play();
-              btnAudio.textContent = "Tạm dừng";
-              if (statusEl) statusEl.textContent = "Đang phát nhạc nền trong trang...";
-            } catch (err) {
-              if (statusEl) {
-                statusEl.textContent = "Chưa có file nhac-nen.mp3 — hãy bấm nút Play ở khung YouTube bên dưới.";
-              }
-              if (ytWrap) ytWrap.classList.add("open");
-            }
-          } else {
-            audio.pause();
-            btnAudio.textContent = "Phát nhạc";
-            if (statusEl) statusEl.textContent = "Đã tạm dừng nhạc.";
-          }
-        });
-      }
-    })();
-
-    (function setupFallingLeaves() {
-      const canvas = document.getElementById("leaf-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener("resize", () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      function drawAutumnLeaf(ctx, size) {
-        ctx.beginPath();
-        ctx.moveTo(0, -size);
-        ctx.bezierCurveTo(size * 0.75, -size * 0.45, size * 0.75, size * 0.45, 0, size);
-        ctx.bezierCurveTo(-size * 0.75, size * 0.45, -size * 0.75, -size * 0.45, 0, -size);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = "rgba(80, 45, 18, 0.45)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, -size * 0.8);
-        ctx.lineTo(0, size * 1.25);
-        ctx.stroke();
-      }
-
-      const leafColors = ["#d99b52", "#c47d3b", "#e3b26b", "#a8642c"];
-      const leaves = Array.from({ length: 18 }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size: 8 + Math.random() * 6,
-        color: leafColors[i % leafColors.length],
-        speedY: 0.6 + Math.random() * 0.85,
-        swayAmp: 0.6 + Math.random() * 0.9,
-        swayFreq: 0.012 + Math.random() * 0.015,
-        phase: Math.random() * Math.PI * 2,
-        angle: Math.random() * Math.PI * 2,
-        spin: -0.018 + Math.random() * 0.036,
-        alpha: 0.55 + Math.random() * 0.35
-      }));
-
-      function draw() {
-        ctx.clearRect(0, 0, width, height);
-        for (const leaf of leaves) {
-          leaf.phase += leaf.swayFreq;
-          leaf.y += leaf.speedY;
-          leaf.x += Math.sin(leaf.phase) * leaf.swayAmp;
-          leaf.angle += leaf.spin;
-
-          if (leaf.y > height + 28) {
-            leaf.y = -28;
-            leaf.x = Math.random() * width;
-          }
-          if (leaf.x > width + 28) leaf.x = -28;
-          if (leaf.x < -28) leaf.x = width + 28;
-
-          ctx.save();
-          ctx.translate(leaf.x, leaf.y);
-          ctx.rotate(leaf.angle);
-          ctx.globalAlpha = leaf.alpha;
-          ctx.fillStyle = leaf.color;
-          drawAutumnLeaf(ctx, leaf.size);
-          ctx.restore();
-        }
-        requestAnimationFrame(draw);
-      }
-
-      draw();
-    })();
+    let idx = 0;
+    document.getElementById("btn").addEventListener("click", () => {
+      document.getElementById("note").textContent = notes[idx % notes.length];
+      idx++;
+    });
   </script>
 </body>
 </html>
