@@ -89,11 +89,19 @@
       color: var(--muted);
       padding: 8px 12px;
       background: rgba(255, 255, 255, 0.04);
+      gap: 8px;
+    }
+    .music-header span {
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .music-header a {
       color: #b8c0d4;
       text-decoration: none;
       font-size: 11px;
+      white-space: nowrap;
       border-bottom: 1px dashed rgba(184, 192, 212, 0.4);
     }
     iframe {
@@ -118,6 +126,7 @@
     .note {
       margin-top: 14px;
       font-size: 14px;
+      line-height: 1.5;
       color: #b8c0d4;
       min-height: 22px;
     }
@@ -139,12 +148,12 @@
 
     <div class="music-box">
       <div class="music-header">
-        <span>♪ Tội Cho Em — Hà Nhi</span>
-        <a href="https://www.youtube.com/watch?v=30LuJWxI7dM" target="_blank" rel="noopener">Mở trên YouTube ↗</a>
+        <span>♪ Rồi Người Thương Cũng Hoá Người Dưng — Hiền Hồ</span>
+        <a href="https://www.youtube.com/watch?v=IGyA9CxWwbs" target="_blank" rel="noopener">Mở trên YouTube ↗</a>
       </div>
       <iframe
         src="https://youtube-nocookie.com"
-        title="Hà Nhi - Tội Cho Em"
+        title="Rồi Người Thương Cũng Hóa Người Dưng - Hiền Hồ"
         referrerpolicy="strict-origin-when-cross-origin"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen>
@@ -159,9 +168,8 @@
     const BREAKUP_DATE = "2026-11-29";
 
     const notes = [
-      "NGƯỜI THƯƠNG rồi cũng hoá NGƯỜI DƯNG.",
-      "Chúc anh bình an và hạnh phúc với lựa chọn của mình.",
-      "Tạm biệt."
+      "rồi NGƯỜI THƯƠNG cũng hoá NGƯỜI DƯNG",
+      "Chúc anh bình an và hạnh phúc với lựa chọn của mình"
     ];
 
     function updateCounter() {
