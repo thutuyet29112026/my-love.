@@ -59,17 +59,21 @@
       background: rgba(0, 0, 0, 0.25);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 16px;
       margin-bottom: 20px;
       font-size: 13px;
       color: var(--muted);
     }
     .counter strong {
       display: block;
-      font-size: 28px;
+      font-size: 30px;
       color: var(--text);
-      margin-top: 4px;
+      margin: 6px 0 4px;
       font-weight: 600;
+    }
+    .counter span {
+      font-size: 12px;
+      opacity: 0.75;
     }
     .music-box {
       margin-bottom: 20px;
@@ -121,8 +125,9 @@
     </p>
 
     <div class="counter">
-      Quãng thời gian đã bên nhau
+      Đã xa nhau được
       <strong id="days">0 ngày</strong>
+      <span>Kể từ 29/11/2026</span>
     </div>
 
     <div class="music-box">
@@ -140,8 +145,7 @@
   </main>
 
   <script>
-    const START_DATE = "2025-02-14"; // Đổi thành ngày bắt đầu của hai bạn
-    const END_DATE = "";             // Điền "YYYY-MM-DD" nếu muốn chốt cố định ngày chia tay, để trống sẽ tính tới hôm nay
+    const BREAKUP_DATE = "2026-11-29"; // Mốc ngày chia tay: 29/11/2026
 
     const notes = [
       "Không trách móc, chỉ là hết duyên.",
@@ -149,10 +153,15 @@
       "Tạm biệt."
     ];
 
-    const start = new Date(START_DATE + "T00:00:00");
-    const end = END_DATE ? new Date(END_DATE + "T00:00:00") : new Date();
-    const diffDays = Math.max(0, Math.floor((end.getTime() - start.getTime()) / 86400000));
-    document.getElementById("days").textContent = `${diffDays} ngày`;
+    function updateCounter() {
+      const start = new Date(BREAKUP_DATE + "T00:00:00");
+      const now = new Date();
+      const diffDays = Math.max(0, Math.floor((now.getTime() - start.getTime()) / 86400000));
+      document.getElementById("days").textContent = `${diffDays} ngày`;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 60000); // Tự cập nhật mỗi phút nếu trang đang mở qua nửa đêm
 
     let idx = 0;
     document.getElementById("btn").addEventListener("click", () => {
